@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系統分層總覽：誰呼叫誰</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background: #FFFFFF; color: #1C1A1D; min-height: 100vh;
+           display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #5F5A62; margin-bottom: 0.5rem; }
+    h1 { font-family: Georgia, 'Noto Serif TC', 'PingFang TC', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · 交大空教室導航</p>
+    <h1>系統分層總覽：誰呼叫誰</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="layers-title layers-desc">
+        <title id="layers-title">系統分層總覽：誰呼叫誰</title>
+        <desc id="layers-desc">main.py 用 loader 讀 data/ 建出 Campus，gui 透過 service.Navigator 使用三個功能，Navigator 再呼叫 models、graph、pathfinding、tour，最底層是手寫的 structures 與 sorting。</desc>
+        <defs>
+<marker id="layers-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F5A62"/></marker>
+<marker id="layers-arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#B8341F"/></marker>
+<marker id="layers-arrow-link" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#2e5aa8"/></marker>
+<marker id="layers-tri" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="layers-tri-accent" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#B8341F" stroke-width="1.2"/></marker>
+<marker id="layers-dia" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#1C1A1D"/></marker>
+<marker id="layers-dia-open" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="layers-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L11,5 L1,9" fill="none" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="320" y="268" width="864" height="172" rx="8" fill="rgba(28,26,29,0.02)" stroke="#C9C4C8" stroke-width="1"/>
+<text x="336" y="294" fill="#5F5A62" font-size="14" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">核心：資料模型與演算法（不 import PyQt6）</text>
+<path d="M752,112 L752,152" fill="none" stroke="#B8341F" stroke-width="1.2" marker-end="url(#layers-arrow-accent)"/>
+<path d="M752,224 L752,268" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M520,76 L148,76 Q140,76 140,84 L140,312" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M140,416 L140,496" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M240,364 L320,364" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M988,364 L932,364" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M428,416 L428,496" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M644,416 L644,496" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M860,416 L860,496" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<path d="M984,188 L1204,188 Q1212,188 1212,196 L1212,532 Q1212,540 1204,540 L1164,540" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<rect x="520" y="40" width="464" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="520" y="40" width="464" height="72" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="752" y="69" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">介面：main.py · gui.py</text>
+<text x="752" y="93" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">MainWindow · QueryTab · TourTab · MapView</text>
+<rect x="520" y="152" width="464" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="520" y="152" width="464" height="72" rx="6" fill="#FDF1EE" stroke="#B8341F" stroke-width="1.2"/>
+<text x="752" y="181" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">service.py · Navigator</text>
+<text x="752" y="205" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">free_rooms · route · nearest · plan_tour</text>
+<rect x="340" y="312" width="176" height="104" rx="6" fill="#FFFFFF"/>
+<rect x="340" y="312" width="176" height="104" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="428" y="348" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">models.py</text>
+<text x="428" y="372" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">Building · Room</text>
+<text x="428" y="390" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">Timetable</text>
+<rect x="556" y="312" width="176" height="104" rx="6" fill="#FFFFFF"/>
+<rect x="556" y="312" width="176" height="104" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="644" y="348" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">graph.py</text>
+<text x="644" y="372" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">CampusGraph</text>
+<text x="644" y="390" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">heuristic()</text>
+<rect x="772" y="312" width="160" height="104" rx="6" fill="#FFFFFF"/>
+<rect x="772" y="312" width="160" height="104" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="852" y="348" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">pathfinding.py</text>
+<text x="852" y="372" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">PathFinder ×3</text>
+<text x="852" y="390" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">dijkstra_all</text>
+<rect x="988" y="312" width="176" height="104" rx="6" fill="#FFFFFF"/>
+<rect x="988" y="312" width="176" height="104" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="1076" y="348" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">tour.py</text>
+<text x="1076" y="372" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">RouteOrderer ×3</text>
+<text x="1076" y="390" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">distance_matrix</text>
+<rect x="340" y="496" width="824" height="88" rx="6" fill="#FFFFFF"/>
+<rect x="340" y="496" width="824" height="88" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="752" y="533" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">手寫基礎：structures.py · sorting.py</text>
+<text x="752" y="557" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">Stack · Queue · MinHeap · merge_sort · lower_bound</text>
+<rect x="40" y="312" width="200" height="104" rx="6" fill="#FFFFFF"/>
+<rect x="40" y="312" width="200" height="104" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="140" y="348" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">loader.py</text>
+<text x="140" y="372" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">load_campus()</text>
+<text x="140" y="390" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">→ Campus</text>
+<rect x="40" y="496" width="200" height="112" rx="6" fill="#FFFFFF"/>
+<rect x="40" y="496" width="200" height="112" rx="6" fill="rgba(28,26,29,0.05)" stroke="#5F5A62" stroke-width="1"/>
+<text x="140" y="527" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">data/</text>
+<text x="140" y="551" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">nodes · edges</text>
+<text x="140" y="569" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">rooms · occupancy</text>
+<text x="140" y="587" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">map_shapes.json</text>
+<rect x="764.0" y="124.0" width="56" height="16" rx="2" fill="#FFFFFF"/>
+<text x="792" y="136" fill="#B8341F" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">呼叫功能</text>
+<rect x="760.0" y="238.0" width="32" height="16" rx="2" fill="#FFFFFF"/>
+<text x="776" y="250" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">呼叫</text>
+<rect x="276.0" y="52.0" width="108.0" height="16" rx="2" fill="#FFFFFF"/>
+<text x="330" y="64" fill="#6B6570" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">load_campus()</text>
+<rect x="148.0" y="448.0" width="32" height="16" rx="2" fill="#FFFFFF"/>
+<text x="164" y="460" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">讀檔</text>
+<rect x="252.0" y="340.0" width="56" height="16" rx="2" fill="#FFFFFF"/>
+<text x="280" y="352" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">建立物件</text>
+<rect x="438.0" y="460.0" width="92" height="16" rx="2" fill="#FFFFFF"/>
+<text x="484" y="472" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">排序、二分搜尋</text>
+<rect x="652.0" y="460.0" width="48.0" height="16" rx="2" fill="#FFFFFF"/>
+<text x="676" y="472" fill="#6B6570" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">Queue</text>
+<rect x="868.0" y="460.0" width="120.0" height="16" rx="2" fill="#FFFFFF"/>
+<text x="928" y="472" fill="#6B6570" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">MinHeap · Stack</text>
+<rect x="1056.0" y="164.0" width="84.0" height="16" rx="2" fill="#FFFFFF"/>
+<text x="1098" y="176" fill="#6B6570" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">merge_sort</text>
+<line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(28,26,29,0.10)" stroke-width="0.8"/>
+<text x="40" y="686" fill="#5F5A62" font-size="12" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">圖例</text>
+<rect x="96" y="673" width="28" height="18" rx="4" fill="#FDF1EE" stroke="#B8341F" stroke-width="1"/>
+<text x="132" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">功能入口（GUI 用它做 F1–F3）</text>
+<rect x="340.0" y="673" width="28" height="18" rx="4" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="376.0" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">程式檔（.py）</text>
+<rect x="485.6" y="673" width="28" height="18" rx="4" fill="rgba(28,26,29,0.05)" stroke="#5F5A62" stroke-width="1"/>
+<text x="521.6" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">資料檔</text>
+<rect x="585.6" y="673" width="28" height="18" rx="4" fill="rgba(28,26,29,0.02)" stroke="#C9C4C8" stroke-width="1"/>
+<text x="621.6" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">核心區</text>
+<line x1="685.6" y1="682" x2="725.6" y2="682" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#layers-arrow)"/>
+<text x="733.6" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">呼叫／讀取（箭頭指向被使用的一方）</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

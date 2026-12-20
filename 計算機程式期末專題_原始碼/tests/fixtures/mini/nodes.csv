@@ -1,0 +1,7 @@
+node_id,building,floor,x,y,kind
+A1_h1,A,1,0,0,hall
+A1_r101,A,1,0,10,room
+A1_r102,A,1,20,10,room
+A1_st,A,1,20,0,stair
+A2_st,A,2,20,0,stair
+A2_r201,A,2,20,10,room

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料管線：課程網、OSM → data/ → 主程式</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background: #FFFFFF; color: #1C1A1D; min-height: 100vh;
+           display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #5F5A62; margin-bottom: 0.5rem; }
+    h1 { font-family: Georgia, 'Noto Serif TC', 'PingFang TC', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · 交大空教室導航</p>
+    <h1>資料管線：課程網、OSM → data/ → 主程式</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipeline-title pipeline-desc">
+        <title id="pipeline-title">資料管線：課程網、OSM → data/ → 主程式</title>
+        <desc id="pipeline-desc">tools/ 的兩支抓取程式從課程網和 OpenStreetMap 下載原始檔，build_data.py 合併手寫的 buildings.csv、pois.csv 產生 4 個 CSV 和 map_shapes.json，主程式只透過 loader 讀這些本機檔案、不連網。</desc>
+        <defs>
+<marker id="pipeline-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F5A62"/></marker>
+<marker id="pipeline-arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#B8341F"/></marker>
+<marker id="pipeline-arrow-link" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#2e5aa8"/></marker>
+<marker id="pipeline-tri" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="pipeline-tri-accent" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#B8341F" stroke-width="1.2"/></marker>
+<marker id="pipeline-dia" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#1C1A1D"/></marker>
+<marker id="pipeline-dia-open" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="pipeline-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L11,5 L1,9" fill="none" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="40" y="64" width="264" height="272" rx="8" fill="rgba(28,26,29,0.02)" stroke="#C9C4C8" stroke-width="1"/>
+<text x="56" y="90" fill="#5F5A62" font-size="14" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">網路</text>
+<rect x="40" y="392" width="1200" height="236" rx="8" fill="none" stroke="rgba(184,52,31,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="56" y="418" fill="#B8341F" font-size="14" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">主程式不連網：只讀 data/ 的本機檔案</text>
+<path d="M280,144 L344,144" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#pipeline-arrow-link)"/>
+<path d="M280,272 L344,272" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#pipeline-arrow-link)"/>
+<path d="M600,144 L648,144" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path d="M600,272 L648,272" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path d="M888,208 L936,208" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path d="M1056,248 L1056,456" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path d="M916,520 L780,520" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path d="M500,520 L400,520" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<rect x="64" y="104" width="216" height="80" rx="6" fill="#FFFFFF"/>
+<rect x="64" y="104" width="216" height="80" rx="6" fill="rgba(28,26,29,0.03)" stroke="rgba(28,26,29,0.30)" stroke-width="1"/>
+<text x="172" y="137" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">交大課程時間表</text>
+<text x="172" y="161" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">timetable.nycu.edu.tw</text>
+<rect x="64" y="232" width="216" height="80" rx="6" fill="#FFFFFF"/>
+<rect x="64" y="232" width="216" height="80" rx="6" fill="rgba(28,26,29,0.03)" stroke="rgba(28,26,29,0.30)" stroke-width="1"/>
+<text x="172" y="265" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">OpenStreetMap</text>
+<text x="172" y="289" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">overpass-api.de</text>
+<rect x="344" y="104" width="256" height="80" rx="6" fill="#FFFFFF"/>
+<rect x="344" y="104" width="256" height="80" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="472" y="137" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">tools/fetch_timetable.py</text>
+<text x="472" y="161" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">每次請求停 0.7 秒・有快取</text>
+<rect x="344" y="232" width="256" height="80" rx="6" fill="#FFFFFF"/>
+<rect x="344" y="232" width="256" height="80" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="472" y="265" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">tools/fetch_osm.py</text>
+<text x="472" y="289" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">大樓輪廓、道路</text>
+<rect x="648" y="104" width="240" height="208" rx="6" fill="#FFFFFF"/>
+<rect x="648" y="104" width="240" height="208" rx="6" fill="rgba(28,26,29,0.05)" stroke="#5F5A62" stroke-width="1"/>
+<text x="768" y="174" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">data/ 原始檔</text>
+<text x="768" y="198" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">courses_raw.csv</text>
+<text x="768" y="216" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">osm_campus.json</text>
+<text x="768" y="234" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">buildings.csv（手寫）</text>
+<text x="768" y="252" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">pois.csv（手寫）</text>
+<rect x="936" y="168" width="240" height="80" rx="6" fill="#FFFFFF"/>
+<rect x="936" y="168" width="240" height="80" rx="6" fill="#FDF1EE" stroke="#B8341F" stroke-width="1.2"/>
+<text x="1056" y="201" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">tools/build_data.py</text>
+<text x="1056" y="225" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">只取光復校區 [GF]</text>
+<rect x="916" y="456" width="280" height="128" rx="6" fill="#FFFFFF"/>
+<rect x="916" y="456" width="280" height="128" rx="6" fill="rgba(28,26,29,0.05)" stroke="#5F5A62" stroke-width="1"/>
+<text x="1056" y="495" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">data/ 產出檔</text>
+<text x="1056" y="519" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">nodes.csv · edges.csv</text>
+<text x="1056" y="537" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">rooms.csv · occupancy.csv</text>
+<text x="1056" y="555" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">map_shapes.json</text>
+<rect x="500" y="472" width="280" height="96" rx="6" fill="#FFFFFF"/>
+<rect x="500" y="472" width="280" height="96" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="640" y="504" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">src/loader.py</text>
+<text x="640" y="528" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">load_campus() · load_shapes()</text>
+<text x="640" y="546" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">選用：buildings.csv 館名</text>
+<rect x="80" y="472" width="320" height="96" rx="6" fill="#FFFFFF"/>
+<rect x="80" y="472" width="320" height="96" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="240" y="504" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">main.py</text>
+<text x="240" y="528" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">Navigator(campus)</text>
+<text x="240" y="546" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">MainWindow(nav, shapes)</text>
+<rect x="1064.0" y="320.0" width="80.0" height="16" rx="2" fill="#FFFFFF"/>
+<text x="1104" y="332" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">產生 5 個檔</text>
+<rect x="802.0" y="496.0" width="92.0" height="16" rx="2" fill="#FFFFFF"/>
+<text x="848" y="508" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">讀 CSV、JSON</text>
+<rect x="422.0" y="496.0" width="56.0" height="16" rx="2" fill="#FFFFFF"/>
+<text x="450" y="508" fill="#6B6570" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">Campus</text>
+<line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(28,26,29,0.10)" stroke-width="0.8"/>
+<text x="40" y="686" fill="#5F5A62" font-size="12" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">圖例</text>
+<rect x="96" y="673" width="28" height="18" rx="4" fill="rgba(28,26,29,0.03)" stroke="rgba(28,26,29,0.30)" stroke-width="1"/>
+<text x="132" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">外部網站</text>
+<rect x="208" y="673" width="28" height="18" rx="4" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="244" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">程式</text>
+<rect x="296" y="673" width="28" height="18" rx="4" fill="rgba(28,26,29,0.05)" stroke="#5F5A62" stroke-width="1"/>
+<text x="332" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">資料檔</text>
+<rect x="396" y="673" width="28" height="18" rx="4" fill="none" stroke="rgba(184,52,31,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="432" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">不連網的範圍</text>
+<line x1="532" y1="682" x2="572" y2="682" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#pipeline-arrow-link)"/>
+<text x="580" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">連網抓資料</text>
+<line x1="668" y1="682" x2="708" y2="682" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<text x="716" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">讀寫本機檔案</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

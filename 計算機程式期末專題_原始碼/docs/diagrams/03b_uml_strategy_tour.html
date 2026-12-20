@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UML 類別圖 B-2：多站排序的策略模式（RouteOrderer）</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background: #FFFFFF; color: #1C1A1D; min-height: 100vh;
+           display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #5F5A62; margin-bottom: 0.5rem; }
+    h1 { font-family: Georgia, 'Noto Serif TC', 'PingFang TC', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML class · 交大空教室導航</p>
+    <h1>UML 類別圖 B-2：多站排序的策略模式（RouteOrderer）</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="uml-tour-title uml-tour-desc">
+        <title id="uml-tour-title">UML 類別圖 B-2：多站排序的策略模式（RouteOrderer）</title>
+        <desc id="uml-tour-desc">抽象類別 RouteOrderer 有 BruteForce、Greedy、HeldKarp 三個子類別，solve(matrix) 都回傳 TourResult。</desc>
+        <defs>
+<marker id="uml-tour-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F5A62"/></marker>
+<marker id="uml-tour-arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#B8341F"/></marker>
+<marker id="uml-tour-arrow-link" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#2e5aa8"/></marker>
+<marker id="uml-tour-tri" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="uml-tour-tri-accent" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#B8341F" stroke-width="1.2"/></marker>
+<marker id="uml-tour-dia" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#1C1A1D"/></marker>
+<marker id="uml-tour-dia-open" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="uml-tour-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L11,5 L1,9" fill="none" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#FFFFFF"/>
+<path d="M340,232 L340,204 Q340,196 348,196 L572,196 Q580,196 580,188 L580,160" fill="none" stroke="#B8341F" stroke-width="1.2" marker-end="url(#uml-tour-tri-accent)"/>
+<path d="M640,232 L640,160" fill="none" stroke="#B8341F" stroke-width="1.2" marker-end="url(#uml-tour-tri-accent)"/>
+<path d="M940,232 L940,204 Q940,196 932,196 L708,196 Q700,196 700,188 L700,160" fill="none" stroke="#B8341F" stroke-width="1.2" marker-end="url(#uml-tour-tri-accent)"/>
+<path d="M760,100 L1000,100" fill="none" stroke="#1C1A1D" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-tour-open)"/>
+<rect x="520" y="40" width="240" height="120" rx="6" fill="#FFFFFF"/>
+<rect x="520" y="40" width="240" height="120" rx="6" fill="#FDF1EE" stroke="#B8341F" stroke-width="1.2"/>
+<text x="640" y="58" fill="#6B6570" font-size="10" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">tour.py · «abstract»</text>
+<text x="640" y="80" fill="#1C1A1D" font-size="16" font-weight="600" font-style="italic" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">RouteOrderer</text>
+<line x1="520" y1="92" x2="760" y2="92" stroke="#B8341F" stroke-opacity="0.35" stroke-width="1"/>
+<text x="532" y="113" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ name: str</text>
+<line x1="520" y1="126" x2="760" y2="126" stroke="#B8341F" stroke-opacity="0.35" stroke-width="1"/>
+<text x="532" y="147" fill="#1C1A1D" font-size="12" font-weight="400" font-style="italic" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ solve(matrix): TourResult</text>
+<rect x="1000" y="40" width="220" height="140" rx="6" fill="#FFFFFF"/>
+<rect x="1000" y="40" width="220" height="140" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="1110" y="58" fill="#6B6570" font-size="10" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">tour.py</text>
+<text x="1110" y="80" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">TourResult</text>
+<line x1="1000" y1="92" x2="1220" y2="92" stroke="#1C1A1D" stroke-opacity="0.35" stroke-width="1"/>
+<text x="1012" y="113" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ order: list[int]</text>
+<text x="1012" y="131" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ cost: float</text>
+<text x="1012" y="149" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ optimal: bool</text>
+<text x="1012" y="167" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ timed_out: bool</text>
+<rect x="220" y="232" width="240" height="140" rx="6" fill="#FFFFFF"/>
+<rect x="220" y="232" width="240" height="140" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="340" y="250" fill="#6B6570" font-size="10" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">tour.py</text>
+<text x="340" y="272" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">BruteForce</text>
+<line x1="220" y1="284" x2="460" y2="284" stroke="#1C1A1D" stroke-opacity="0.35" stroke-width="1"/>
+<text x="232" y="305" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ name = &quot;暴力列舉&quot;</text>
+<text x="232" y="323" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ time_limit: float</text>
+<line x1="220" y1="336" x2="460" y2="336" stroke="#1C1A1D" stroke-opacity="0.35" stroke-width="1"/>
+<text x="232" y="357" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ solve(matrix)</text>
+<rect x="520" y="232" width="240" height="120" rx="6" fill="#FFFFFF"/>
+<rect x="520" y="232" width="240" height="120" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="640" y="250" fill="#6B6570" font-size="10" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">tour.py</text>
+<text x="640" y="272" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Greedy</text>
+<line x1="520" y1="284" x2="760" y2="284" stroke="#1C1A1D" stroke-opacity="0.35" stroke-width="1"/>
+<text x="532" y="305" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ name = &quot;貪婪法&quot;</text>
+<line x1="520" y1="318" x2="760" y2="318" stroke="#1C1A1D" stroke-opacity="0.35" stroke-width="1"/>
+<text x="532" y="339" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ solve(matrix)</text>
+<rect x="820" y="232" width="240" height="120" rx="6" fill="#FFFFFF"/>
+<rect x="820" y="232" width="240" height="120" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="940" y="250" fill="#6B6570" font-size="10" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">tour.py</text>
+<text x="940" y="272" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">HeldKarp</text>
+<line x1="820" y1="284" x2="1060" y2="284" stroke="#1C1A1D" stroke-opacity="0.35" stroke-width="1"/>
+<text x="832" y="305" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ name = &quot;Held–Karp&quot;</text>
+<line x1="820" y1="318" x2="1060" y2="318" stroke="#1C1A1D" stroke-opacity="0.35" stroke-width="1"/>
+<text x="832" y="339" fill="#1C1A1D" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="start">+ solve(matrix)</text>
+<rect x="864.0" y="76.0" width="32" height="16" rx="2" fill="#FFFFFF"/>
+<text x="880" y="88" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">回傳</text>
+<text x="40" y="432" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">BruteForce：遞迴列出所有排列 O(k!·k)，超過 time_limit 秒就停（timed_out）。</text>
+<text x="40" y="454" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">Greedy：每次走最近的下一站 O(k²)，不保證最好。　HeldKarp：動態規劃 O(k²·2ᵏ)，保證最好。</text>
+<text x="40" y="512" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">Navigator.plan_tour() 先用 distance_matrix() 對每個地點跑一次 dijkstra_all 建距離表 matrix，</text>
+<text x="40" y="534" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">再讓三種方法各 solve(matrix) 一次，結果包成 TourPlan 給多站行程分頁並排比較。</text>
+<line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(28,26,29,0.10)" stroke-width="0.8"/>
+<text x="40" y="686" fill="#5F5A62" font-size="12" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">圖例</text>
+<line x1="96" y1="682" x2="136" y2="682" stroke="#1C1A1D" stroke-width="1.2" marker-end="url(#uml-tour-tri)"/>
+<text x="144" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">繼承</text>
+<line x1="196" y1="682" x2="236" y2="682" stroke="#1C1A1D" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#uml-tour-tri)"/>
+<text x="244" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">實作</text>
+<line x1="296" y1="682" x2="336" y2="682" stroke="#1C1A1D" stroke-width="1.2" marker-start="url(#uml-tour-dia)"/>
+<text x="344" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">組合（擁有）</text>
+<line x1="444" y1="682" x2="484" y2="682" stroke="#1C1A1D" stroke-width="1.2" marker-start="url(#uml-tour-dia-open)"/>
+<text x="492" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">聚合（持有）</text>
+<line x1="592" y1="682" x2="632" y2="682" stroke="#1C1A1D" stroke-width="1.2" marker-end="url(#uml-tour-open)"/>
+<text x="640" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">關聯</text>
+<line x1="692" y1="682" x2="732" y2="682" stroke="#1C1A1D" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-tour-open)"/>
+<text x="740" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">相依（使用）</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+room_id,building,floor,capacity,node_id,capacity_estimated
+R101,A,1,40,A1_r101,0
+R102,A,1,60,A1_r102,1
+R201,A,2,30,A2_r201,0

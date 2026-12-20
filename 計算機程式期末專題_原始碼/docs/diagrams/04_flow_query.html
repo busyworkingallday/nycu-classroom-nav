@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>流程圖：F1 查空教室 → F2 畫路線</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background: #FFFFFF; color: #1C1A1D; min-height: 100vh;
+           display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #5F5A62; margin-bottom: 0.5rem; }
+    h1 { font-family: Georgia, 'Noto Serif TC', 'PingFang TC', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · 交大空教室導航</p>
+    <h1>流程圖：F1 查空教室 → F2 畫路線</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow-title flow-desc">
+        <title id="flow-title">流程圖：F1 查空教室 → F2 畫路線</title>
+        <desc id="flow-desc">使用者選好條件後檢查輸入，Timetable 依容量和二分搜尋篩出空教室，dijkstra_all 算步行秒數，free_until 算可用到第幾節，merge_sort 排序成清單；點一間就用 Navigator.route 找路並畫在地圖上。</desc>
+        <defs>
+<marker id="flow-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F5A62"/></marker>
+<marker id="flow-arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#B8341F"/></marker>
+<marker id="flow-arrow-link" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#2e5aa8"/></marker>
+<marker id="flow-tri" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="flow-tri-accent" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 1, 19 8, 1 15" fill="#FFFFFF" stroke="#B8341F" stroke-width="1.2"/></marker>
+<marker id="flow-dia" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#1C1A1D"/></marker>
+<marker id="flow-dia-open" markerWidth="22" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="1 6, 11 1, 21 6, 11 11" fill="#FFFFFF" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+<marker id="flow-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L11,5 L1,9" fill="none" stroke="#1C1A1D" stroke-width="1.2"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="40" y="40" width="780" height="588" rx="8" fill="rgba(28,26,29,0.02)" stroke="#C9C4C8" stroke-width="1"/>
+<text x="56" y="66" fill="#5F5A62" font-size="14" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">F1 查空教室（QueryTab.run_free → Navigator.free_rooms）</text>
+<rect x="860" y="40" width="380" height="588" rx="8" fill="rgba(28,26,29,0.02)" stroke="#C9C4C8" stroke-width="1"/>
+<text x="876" y="66" fill="#5F5A62" font-size="14" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">F2 畫路線（QueryTab.show_route）</text>
+<path d="M180,176 L180,236" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<path d="M180,364 L180,448" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<path d="M280,300 L324,300 Q332,300 332,292 L332,144 Q332,136 340,136 L380,136" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<path d="M580,184 L580,228" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<path d="M580,324 L580,368" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<path d="M580,464 L580,508" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<path d="M780,556 L832,556 Q840,556 840,548 L840,144 Q840,136 848,136 L884,136" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<path d="M1048,184 L1048,228" fill="none" stroke="#5F5A62" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
+<rect x="64" y="88" width="232" height="88" rx="20" fill="#FFFFFF"/>
+<rect x="64" y="88" width="232" height="88" rx="20" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="180" y="116" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">選條件</text>
+<text x="180" y="140" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">我在・星期・從第幾節</text>
+<text x="180" y="158" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">要用幾節・人數・排序</text>
+<polygon points="180,236 280,300 180,364 80,300" fill="#FFFFFF"/>
+<polygon points="180,236 280,300 180,364 80,300" fill="#ffffff" stroke="#1C1A1D" stroke-width="1.2"/>
+<text x="180" y="306" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">輸入合法？</text>
+<rect x="64" y="448" width="232" height="88" rx="20" fill="#FFFFFF"/>
+<rect x="64" y="448" width="232" height="88" rx="20" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="180" y="476" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">跳出警告視窗</text>
+<text x="180" y="500" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">QueryTab._error()</text>
+<text x="180" y="518" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">QMessageBox.warning</text>
+<rect x="380" y="88" width="400" height="96" rx="6" fill="#FFFFFF"/>
+<rect x="380" y="88" width="400" height="96" rx="6" fill="#FDF1EE" stroke="#B8341F" stroke-width="1.2"/>
+<text x="580" y="120" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Timetable.free_rooms</text>
+<text x="580" y="144" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">容量 ≥ 人數、限定大樓（可不限）</text>
+<text x="580" y="162" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">overlaps() 用 lower_bound 二分搜尋</text>
+<rect x="380" y="228" width="400" height="96" rx="6" fill="#FFFFFF"/>
+<rect x="380" y="228" width="400" height="96" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="580" y="269" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">dijkstra_all(graph, origin)</text>
+<text x="580" y="293" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">出發點到每個點的步行秒數</text>
+<rect x="380" y="368" width="400" height="96" rx="6" fill="#FFFFFF"/>
+<rect x="380" y="368" width="400" height="96" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="580" y="400" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Timetable.free_until</text>
+<text x="580" y="424" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">每間空教室：空到第幾節</text>
+<text x="580" y="442" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">一樣用 lower_bound，O(log k)</text>
+<rect x="380" y="508" width="400" height="96" rx="6" fill="#FFFFFF"/>
+<rect x="380" y="508" width="400" height="96" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="580" y="540" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">merge_sort（穩定）</text>
+<text x="580" y="564" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">先依步行秒數：由近到遠</text>
+<text x="580" y="582" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">選「可以用最久」→ 再依 free_until 排</text>
+<rect x="884" y="88" width="332" height="96" rx="6" fill="#FFFFFF"/>
+<rect x="884" y="88" width="332" height="96" rx="6" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="1050" y="120" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Navigator.route</text>
+<text x="1050" y="144" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">A*・Dijkstra(heap)・Dijkstra(list)</text>
+<text x="1050" y="162" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">三種都跑，比展開點數</text>
+<rect x="884" y="228" width="332" height="88" rx="20" fill="#FFFFFF"/>
+<rect x="884" y="228" width="332" height="88" rx="20" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="1050" y="265" fill="#1C1A1D" font-size="16" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">地圖畫出路線</text>
+<text x="1050" y="289" fill="#5F5A62" font-size="12" font-weight="400" font-family="Menlo, ui-monospace, 'PingFang TC', 'Noto Sans Mono CJK TC', monospace" text-anchor="middle">MapView.show_result()</text>
+<rect x="188.0" y="396.0" width="20" height="16" rx="2" fill="#FFFFFF"/>
+<text x="198" y="408" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">否</text>
+<rect x="294.0" y="276.0" width="20" height="16" rx="2" fill="#FFFFFF"/>
+<text x="304" y="288" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">是</text>
+<rect x="850.0" y="396.0" width="44" height="16" rx="2" fill="#FFFFFF"/>
+<text x="872" y="408" fill="#6B6570" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">點一間</text>
+<text x="884" y="456" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">查完會自動選清單第一列，</text>
+<text x="884" y="478" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">所以一按「查空教室」就先畫出</text>
+<text x="884" y="500" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">到第一間的路線。</text>
+<text x="884" y="540" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">同時呼叫 Navigator.nearest()：</text>
+<text x="884" y="562" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">提早停止的 Dijkstra 找最近一間，</text>
+<text x="884" y="584" fill="#5F5A62" font-size="14" font-weight="400" font-family="Georgia, 'Noto Serif TC', 'PingFang TC', serif" text-anchor="start">寫在地圖下方的說明列。</text>
+<line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(28,26,29,0.10)" stroke-width="0.8"/>
+<text x="40" y="686" fill="#5F5A62" font-size="12" font-weight="600" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">圖例</text>
+<rect x="96" y="673" width="28" height="18" rx="9" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="132" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">開始／結束</text>
+<rect x="220" y="673" width="28" height="18" rx="4" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="256" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">步驟</text>
+<polygon points="322,672 336,682 322,692 308,682" fill="#ffffff" stroke="#1C1A1D" stroke-width="1"/>
+<text x="344" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">判斷</text>
+<rect x="396" y="673" width="28" height="18" rx="4" fill="#FDF1EE" stroke="#B8341F" stroke-width="1"/>
+<text x="432" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">核心演算法（二分搜尋）</text>
+<rect x="592" y="673" width="28" height="18" rx="4" fill="rgba(28,26,29,0.02)" stroke="#C9C4C8" stroke-width="1"/>
+<text x="628" y="686" fill="#5F5A62" font-size="12" font-weight="500" font-family="'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="start">功能（F1、F2）</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
